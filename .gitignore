@@ -1,0 +1,3 @@
+# Arquivos temporários do OSTree
+repo/.lock
+repo/tmp/

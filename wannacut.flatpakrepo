@@ -1,0 +1,7 @@
+[Flatpak Repo]
+Title=WannaCut
+Url=https://ter-9001.github.io/wannacut-flatpak/repo/
+Homepage=https://wannacut.app
+Icon=https://wannacut.app/logoWannaCut.png
+DefaultBranch=stable
+GPGKey=mDMEay18KBYJKwYBBAHaRw8BAQdA1n80U3ueBmr8HEQ717LwILh01Q4AphjiAWkRKe3MWAO0G1dhbm5hQ3V0IEZsYXRwYWsgUmVwb3NpdG9yeYiQBBMWCgA4FiEE5PcTIg0JwuA5gG0hd1n5UqGpGHIFAmstfCgCGwMFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AACgkQd1n5UqGpGHKC2gEA06RdRBoAuWKSDwNTBD30JawBpQYXXVcknvkwQh/1POwBAMRbF052JYB+Uokrcrs94VMxFdVFtw1/yDU9wKqYfVcB
