@@ -4,25 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WannaCut Flatpak</title>
+<link rel="icon" href="https://wannacut.app/logoWannaCut.png">
 <style>
   body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; }
-  pre { background: #f2f2f2; padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+  .cmd { position: relative; }
+  pre { background: #f2f2f2; padding: 12px 52px 12px 14px; border-radius: 6px; margin: 8px 0 16px;
+        white-space: pre-wrap; overflow-wrap: anywhere; }
   code { font-size: 14px; }
+  .copy { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; display: grid; place-items: center;
+          border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #555; cursor: pointer; }
+  .copy:hover { background: #e8e8e8; color: #111; }
+  .copy.ok { color: #1a7f37; border-color: #1a7f37; }
+  .copy svg { width: 18px; height: 18px; }
 </style>
 </head>
 <body>
 <h1>WannaCut for Linux (Flatpak)</h1>
 <p>Version 0.4.1. Works on any Linux distribution with Flatpak, and updates together with your other apps.</p>
 <h2>Install</h2>
-<pre><code>flatpak install --user https://ter-9001.github.io/wannacut-flatpak/wannacut.flatpakref</code></pre>
+<div class="cmd"><pre><code>flatpak install --user https://ter-9001.github.io/wannacut-flatpak/wannacut.flatpakref</code></pre></div>
 <p>The first install also downloads the GNOME runtime from Flathub.</p>
 <h2>Run</h2>
-<pre><code>flatpak run app.wannacut.WannaCut</code></pre>
+<div class="cmd"><pre><code>flatpak run app.wannacut.WannaCut</code></pre></div>
 <h2>Update</h2>
-<pre><code>flatpak update</code></pre>
+<div class="cmd"><pre><code>flatpak update</code></pre></div>
 <p>GNOME Software and KDE Discover also show WannaCut updates.</p>
 <h2>Uninstall</h2>
-<pre><code>flatpak uninstall app.wannacut.WannaCut</code></pre>
+<div class="cmd"><pre><code>flatpak uninstall app.wannacut.WannaCut</code></pre></div>
 <p><a href="https://wannacut.app">wannacut.app</a> &middot; <a href="https://github.com/ter-9001/WannaCut">GitHub</a></p>
+<script>
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } finally { area.remove(); }
+    return Promise.resolve();
+  }
+
+  document.querySelectorAll('.cmd').forEach(function (box) {
+    var button = document.createElement('button');
+    button.className = 'copy';
+    button.type = 'button';
+    button.title = 'Copy';
+    button.setAttribute('aria-label', 'Copy command');
+    button.innerHTML = ICON_COPY;
+    button.addEventListener('click', function () {
+      copyText(box.querySelector('code').textContent).then(function () {
+        button.classList.add('ok');
+        button.title = 'Copied!';
+        button.innerHTML = ICON_OK;
+        setTimeout(function () {
+          button.classList.remove('ok');
+          button.title = 'Copy';
+          button.innerHTML = ICON_COPY;
+        }, 1500);
+      });
+    });
+    box.appendChild(button);
+  });
+</script>
 </body>
 </html>
